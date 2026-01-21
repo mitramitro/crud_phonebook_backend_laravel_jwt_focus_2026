@@ -16,5 +16,15 @@ Route::prefix('auth')->name('auth.')->group(function () {
 });
 
 Route::middleware('jwt')->group(function () {
-    Route::apiResource('phonebooks', PhonebookController::class);
+
+    // Semua user login boleh lihat
+    Route::get('phonebooks', [PhonebookController::class, 'index']);
+    Route::get('phonebooks/{phonebook}', [PhonebookController::class, 'show']);
+
+    // Admin only
+    Route::middleware('role:admin')->group(function () {
+        Route::post('phonebooks', [PhonebookController::class, 'store']);
+        Route::put('phonebooks/{phonebook}', [PhonebookController::class, 'update']);
+        Route::delete('phonebooks/{phonebook}', [PhonebookController::class, 'destroy']);
+    });
 });
